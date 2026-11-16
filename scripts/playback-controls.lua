@@ -22,7 +22,7 @@ local function bind_relative_seek()
         [{ "a", "s" }] = { 10, 5 },
         [{ "q", "w" }] = { 20, 10 },
 
-        [{ "LEFT", "RIGHT" }] = { 2, 1 },
+        [{ "LEFT", "RIGHT" }] = { 1, 1 },
         [{ "KP1", "KP3" }] = { 30, 20 },
         [{ "KP4", "KP6" }] = { 60, 50 },
     }
@@ -37,7 +37,7 @@ local function bind_relative_seek()
                 if remainder == 0 then
                     bind_each_relative_seek(key, delta[1], delta[2])   -- Remainder 0 - Seek Forward - Keep value positive
                 else
-                    bind_each_relative_seek(key, -delta[1], -delta[2]) -- Remainder 1 - Seek Reverse - Make value positive
+                    bind_each_relative_seek(key, -delta[1], -delta[2]) -- Remainder 1 - Seek Reverse - Make value negative
                 end
             end
         until true
