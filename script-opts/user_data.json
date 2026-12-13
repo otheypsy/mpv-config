@@ -8,6 +8,11 @@
         "active_profiles": {}
     },
     "shaders": {
-        "active": true
+        "quality": {
+            "active": true
+        },
+        "mosaic_blur": {
+            "active": true
+        }
     }
 }

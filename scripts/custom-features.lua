@@ -6,7 +6,7 @@ local utils = require "mp.utils"
 local opts = {
     alignment          = 3,
     refresh_interval   = 30,
-    display_font_size  = 40,
+    display_font_size  = 14,
     display_font_color = "FFFFFF",
     backdrop_opacity   = 0.8,
     backdrop_x_pad     = 10,
@@ -87,9 +87,7 @@ end
 
 local function on_change_osd_height()
     local osd_height = mp.get_property_native("osd-height") or 0
-    if osd_height > 720 then
-        scaled_font_size = math.ceil(opts.display_font_size * (720 / osd_height))
-    end
+    scaled_font_size = math.ceil(opts.display_font_size * (osd_height / 720))
     check_draw_ui_timer()
     draw_ui()
 end
@@ -165,10 +163,17 @@ local function on_script_message(arg1, arg2)
     end
 
     if arg1 == "toggle-shaders" then
-        if mp.get_property_bool("user-data/shaders/active") then
-            mp.set_property_bool("user-data/shaders/active", false)
+    
+        if arg2 ~= "mosaic_blur" and arg2 ~= "video_quality" then
+            return false
+        end
+        
+        local property = "user-data/shaders/" .. arg2 .. "/active"
+        
+        if mp.get_property_bool(property) then
+            mp.set_property_bool(property, false)
         else
-            mp.set_property_bool("user-data/shaders/active", true)
+            mp.set_property_bool(property, true)
         end
     end
 end

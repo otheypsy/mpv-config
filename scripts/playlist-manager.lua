@@ -1936,13 +1936,10 @@ function resolve_ffprobe_metadata(id, file_path)
             capture_stderr = true
         },
         function(success, res, err)
-            ongoing_local_request = false
-            local_fetching_throttler()
 
             if res.killed_by_us then
                 msg.error("Request to get duration for " ..
                     file_path .. " timed out")
-                return
             end
 
             if res.status == 0 and success == true then
@@ -1985,9 +1982,6 @@ function resolve_ffprobe_metadata(id, file_path)
                     resolution
                 )
                 refresh_ui()
-
-
-                return
             end
 
 
@@ -2008,21 +2002,14 @@ function resolve_ffprobe_metadata(id, file_path)
                         ))
                     end
                 end
-                return
             end
 
             if err then
-                msg.error("Failed to call ffprobe -- ", err)
-                return
+                msg.error("Failed to call ffprobe --> ", err)
             end
-
-            msg.error(
-                string.format(
-                    "Failed to resolve metadata for %s Error: %s",
-                    file_path,
-                    (res.error or "unknown")
-                )
-            )
+            
+            ongoing_local_request = false
+            local_fetching_throttler()
         end
     )
 end

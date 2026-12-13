@@ -41,11 +41,9 @@ local function get_cmd_full()
     n = options[6].option[5]
     c = options[7].option[5]
     s = options[8].option[5]
-    return 'no-osd af toggle @dynaudnorm:lavfi=[dynaudnorm=f=' ..
-        f ..
-        ':g=' .. g .. ':p=' ..
-        p ..
-        ':m=' .. m .. ':r=' .. r .. ':n=' .. n .. ':c=' .. c .. ':s=' .. s ..
+    return 'no-osd af toggle @dynaudnorm:lavfi=[dynaudnorm=' .. 
+        'f=' .. f .. ':g=' .. g .. ':p=' .. p .. ':m=' .. m .. 
+        ':r=' .. r .. ':n=' .. n .. ':c=' .. c .. ':s=' .. s ..
         ']'
 end
 

@@ -455,7 +455,7 @@ end
 
 local activity_timer
 
-local function spawn(time)
+local function spawn(start_time)
     if disabled then return end
 
     local path = properties["path"]
@@ -498,7 +498,7 @@ local function spawn(time)
         "--vid=" .. (vid or "auto"),
         "--no-sub",
         "--no-audio",
-        "--start=" .. time,
+        "--start=" .. start_time,
         allow_fast_seek and "--hr-seek=no" or "--hr-seek=yes",
         "--ytdl-format=worst",
         "--demuxer-readahead-secs=0",
